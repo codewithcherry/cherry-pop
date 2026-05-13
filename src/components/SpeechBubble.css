@@ -1,0 +1,182 @@
+/* SpeechBubble — plain, simple, readable */
+
+.sb-root {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  width: min(280px, calc(100vw - 220px));
+  transform: translateX(10px) scale(0.97);
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: all;
+  cursor: default;
+  transition:
+    opacity 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.sb-root.sb-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.sb-root.sb-exiting {
+  opacity: 0;
+  transform: translateX(8px) scale(0.98);
+  transition-duration: 180ms;
+}
+
+/* Card */
+.sb-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.10),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* Top row */
+.sb-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 11px;
+}
+
+/* App logo container */
+.sb-app-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-app-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Space name + sender */
+.sb-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-space {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-sender {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Icon buttons */
+.sb-btns {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sb-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 120ms ease;
+  padding: 0;
+}
+
+.sb-icon-btn:hover {
+  background: #f0f0f0;
+}
+
+.sb-icon-svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: #555;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Divider */
+.sb-sep {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 0 14px;
+}
+
+/* Message body */
+.sb-body {
+  padding: 11px 14px 13px;
+}
+
+.sb-message {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+/* Arrow tail */
+.sb-tail {
+  width: 8px;
+  height: 16px;
+  margin: 0;
+  position: absolute;
+  left: -7px;
+  top: 24px;
+  overflow: hidden;
+}
+
+.sb-tail::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.08);
+  transform: rotate(45deg);
+}

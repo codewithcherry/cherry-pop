@@ -1,0 +1,42 @@
+/* ── Global Reset & Design Tokens ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cherry-pink:    #ff6b9d;
+  --cherry-deep:    #c62a6a;
+  --cherry-light:   #ffaacb;
+  --cherry-bg:      rgba(18, 12, 28, 0.0);   /* Transparent for overlay */
+  --text-primary:   #ffffff;
+  --text-muted:     rgba(255,255,255,0.55);
+  --focus-blue:     #4fa3ff;
+  --alert-red:      #ff4444;
+  --think-purple:   #a78bfa;
+  --sleep-blue:     #c3e4ff;
+  --font-ui:        'Inter', 'Segoe UI', sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Remove any default focus outlines on canvas */
+canvas {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: var(--font-ui);
+}

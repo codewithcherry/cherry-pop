@@ -1,0 +1,13 @@
+/* App overlay — fills the entire transparent Electron window */
+.app-overlay {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 18px;
+  background: transparent;
+  overflow: visible;
+  position: relative;
+}

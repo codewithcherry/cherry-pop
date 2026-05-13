@@ -1,0 +1,93 @@
+/* ── Avatar Component Styles ──────────────────────────────────────────── */
+
+.avatar-root {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 190px;
+  min-height: 176px;
+  justify-content: flex-end;
+  overflow: visible;
+  z-index: 5;
+}
+
+.avatar-interactive-area {
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  overflow: visible;
+  z-index: 10;
+  /* Hardware-accelerate */
+  will-change: transform;
+}
+
+.avatar-interactive-area:active {
+  cursor: grabbing;
+}
+
+/* ── State Badge (dev) ─────────────────────────────────────────────── */
+
+.avatar-state-badge {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Keyframe Animations ───────────────────────────────────────────── */
+
+@keyframes float {
+  0%,100% { transform: translateY(0px);  }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.25); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes thinking-bob {
+  0%,100% { transform: translateY(0) rotate(0deg);  }
+  25%     { transform: translateY(-3px) rotate(-3deg); }
+  75%     { transform: translateY(-3px) rotate(3deg);  }
+}
+
+@keyframes alert-shake {
+  0%,100% { transform: translateX(0);  }
+  20%     { transform: translateX(-5px); }
+  40%     { transform: translateX(5px);  }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px);  }
+}
+
+@keyframes sleep-float {
+  0%,100% { transform: translateY(0) rotate(-2deg);  }
+  50%     { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes glow-pulse {
+  0%,100% { opacity: 0.6; }
+  50%     { opacity: 1;   }
+}
+
+@keyframes glow-think {
+  0%,100% { opacity: 0.4; transform: scale(1);    }
+  50%     { opacity: 0.9; transform: scale(1.05); }
+}
+
+@keyframes glow-alert {
+  from { opacity: 0.6; }
+  to   { opacity: 1;   }
+}
